@@ -1,0 +1,7 @@
+__pycache__/
+*.npy
+sim/o_*
+sim/tr_*
+sim/*.cir
+*-backups/
+fp-info-cache
