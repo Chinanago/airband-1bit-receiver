@@ -1,0 +1,22 @@
+18. Printing statistics.
+
+=== top ===
+
+   Number of wires:                417
+   Number of wire bits:           1507
+   Number of public wires:          90
+   Number of public wire bits:     750
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                907
+     $_DFFE_PP_                     24
+     $_DFF_N_                        1
+     $_DFF_P_                      361
+     $_SDFF_PP0_                     4
+     $lut                          516
+     $mem_v2                         1
+
+End of script. Logfile hash: 59db70cee0, CPU: user 0.70s system 0.01s, MEM: 28.78 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Verilog回路の復調後SN比: 23.9 dB(理想計算 24.7 dB)

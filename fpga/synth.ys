@@ -1,0 +1,5 @@
+read_verilog ddc.v
+hierarchy -top top
+proc; flatten; opt -full; wreduce; peepopt; opt_clean; alumacc; share; opt; memory -nomap; opt -full
+techmap; opt -fast; abc -lut 5; opt -fast; clean
+stat

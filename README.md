@@ -35,9 +35,13 @@
 
 ![利得](docs/gain.png)
 
+## 発展案: FPGAで180 MS/s
+
+取り込みを70 MS/sから180 MS/sに上げ、選局と間引きを小さなFPGA(RP2040とSLG47910が載ったShrike-lite)に任せる案です。計算では、144〜150 MHzの強い信号への弱さがほぼなくなります。**これも実機では未確認です。**詳しくは[FPGA案のメモ](docs/fpga-180msps.md)へ。
+
 ## 特に見てほしいところ
 
-1. **74LCX574を、数mV〜数十mVの130 MHz信号に対する1bitサンプラとして使えるか。** ロジックICとしての仕様の外の使い方で、いちばん不確かな点です。
+1. **74LCX574(またはマイコンやFPGAの入力ピン)を、数mV〜数十mVの130 MHz信号に対する1bitサンプラとして使えるか。** ロジックICとしての仕様の外の使い方で、いちばん不確かな点です。
 2. 利得の配分と、減衰器2か所の置き方
 3. フィルタの定数。部品のばらつきと、144〜150 MHz付近の強い信号への弱さ
 4. 発振解析の前提に抜けがないか
@@ -50,6 +54,7 @@
 - [`docs/design-notes.md`](docs/design-notes.md) 考えたことの詳細
 - `docs/result_*.txt` シミュレーションの出力
 - `hardware/` KiCadの回路図、[部品表](hardware/bom.csv)、ngspice用の回路
+- `fpga/` 180 MS/s案のVerilogと検証用コード
 - `sim/` 計算に使ったPythonスクリプト
 - `sim/early/` 回路を決める前の検討。利得などの前提が古いので参考用
 
@@ -64,6 +69,10 @@ python3 run_ac.py      # 利得と減衰量
 python3 e2e.py         # アンテナから復調までの通し計算
 python3 hysteresis.py  # サンプラの性能がどこまで落ちてよいか
 ```
+
+## 参考にした事例
+
+- [Pico SDR(porucha.net)](https://blog.porucha.net/2024/pico-sdr/): RP2040の入力ピンを1bitの比較器として使い、FM放送を受信した例
 
 ## 注意
 

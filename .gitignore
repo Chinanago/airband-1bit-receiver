@@ -5,3 +5,5 @@ sim/tr_*
 sim/*.cir
 *-backups/
 fp-info-cache
+fpga/tb
+fpga/*.txt
